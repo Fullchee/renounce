@@ -4,18 +4,21 @@ Confirmed with the user on 2026-12-20. Terms are defined in [GLOSSARY.md](../../
 
 | | |
 |---|---|
-| Outcome | A spec and build plan for a domain list that stays current, and a Mac blocker that reads it. |
+| Outcome | A spec and build plan for a domain list that stays current, and a Mac blocker that reads it. The map stops at the plan. |
 | User | The user, on their Mac, at a weak moment. |
 | Why now | The user can undo `/etc/hosts` alone. Freedom cannot import a large list. No public manga list exists. |
 | Success | No listed site loads on the Mac without the holder. New sites join the list automatically or with one quick step. Any tamper alerts the holder. |
-| Constraint | The user keeps admin and sudo. Undoing the block needs the holder. |
+| Constraint | The user keeps admin and sudo. Undoing the block needs the holder. No Apple Developer Program fee. No erase of the Mac. |
 | Out of scope | Blockers for iPhone, iPad and Android. The domain list format must still work for them later. |
 
 ## Decisions so far
 
 - The holder is the same person who holds the `pomodoro` password.
 - The block follows the ratchet: adding a site needs no holder, and removing a site needs the holder.
-- The first open decision is how to build the Mac blocker: a custom Network Extension app, or MDM plus a DNS filter.
+- The Mac blocker enforces the whole domain list, every category, not only manga.
+- Official manga publishers are blocked content. Manga databases stay open.
+- The holder can own an Apple Business account. Browsers can get locked settings.
+- The two cost limits rule out a custom Network Extension app and erase-based enrollment. The first open decision is which filter and which lock work inside those limits.
 
 ## Research
 
