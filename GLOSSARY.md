@@ -4,7 +4,11 @@
 
 **Domain list**: the shared list of hostnames that serve blocked content, in every category. Every blocker reads it, on any platform.
 
-**Blocker**: the part on one device that stops that device from reaching the domain list's sites. This effort builds the Mac blocker.
+**Blocker**: the part on one device that stops that device from reaching the domain list's sites. This effort builds the Mac blocker for two Macs: the work Mac and the personal Mac.
+
+**Work Mac**: the Mac that the user's employer owns and manages. Nothing personal is installed on it, so its blocker uses only browser and account settings.
+
+**Personal Mac**: the Mac that the user owns, with no device management on it.
 
 **Holder**: the other person who holds the password that lifts or loosens the block. The same person holds the `pomodoro` password.
 

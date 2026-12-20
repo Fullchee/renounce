@@ -18,6 +18,8 @@ Confirmed with the user on 2026-12-20. Terms are defined in [GLOSSARY.md](../../
 - The Mac blocker enforces the whole domain list, every category, not only manga.
 - Official manga publishers are blocked content. Manga databases stay open.
 - The holder can own an Apple Business account. Browsers can get locked settings.
+- The Mac blocker runs on two Macs. The work Mac keeps its employer enrollment and gets only browser and account blocks, at a best-effort bar with alerts. The personal Mac gets the full route. The work Mac comes first.
+- The employer's IT stays out: it is not a holder and does not filter the list.
 - The two cost limits rule out a custom Network Extension app and erase-based enrollment. The first open decision is which filter and which lock work inside those limits.
 
 ## Research
