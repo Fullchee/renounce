@@ -14,9 +14,9 @@ Hard limits: no Apple Developer Program fee, no erase of the Mac, the user keeps
 - **Filter that fits best: Cloudflare Zero Trust Gateway, free plan.** It takes 100 lists of 1,000 hostnames (100,000 total), loads by API, costs $0, and the holder can own the account. It needs no app: a DNS profile points the Mac at its DNS over HTTPS (DoH) address.
 - **Runner-up: a root DNS daemon on the Mac** (dnscrypt-proxy, AdGuard Home or blocky). No cap, free, and two of them load the list from a URL. `sudo launchctl bootout` stops it, and nothing documented prevents that.
 - **Capped services fail.** NextDNS now publishes a cap of 5,000. Control D caps at 10,000. AdGuard DNS needs the $89.97 per month tier.
-- **Collapsing to registrable domains does not rescue them.** The list shrinks from 12,517 to 11,999. That is still over 10,000, and it would block shared hosts such as `free.fr` and `wordpress.com`.
+- **Collapsing to registrable domains does not rescue them.** The list shrinks from 12,517 to 11,999. That is still over 10,000, and the collapsed list blocks shared hosts such as `free.fr` and `wordpress.com`.
 - **Signed Network Extension filters do not help.** LuLu cannot match hostnames in Chrome. Little Snitch can, but its lock is the Mac admin password, which the user has.
-- **Best lock without an erase:** a manually installed profile with a removal password that the holder sets. It carries the DNS settings and the browser policies. Root may still be able to edit the profile store **[test]**.
+- **Best lock without an erase:** a manually installed profile with a removal password that the holder sets. It carries the DNS settings and the browser policies. Whether root can edit the profile store is **[test]**.
 - **New fact that changes the lock options:** a Mac enrolled without an erase (Device Enrollment) counts as supervised from macOS 11. Supervised-only keys then apply. The admin can still unenroll in one step, and that removes everything.
 
 ## 1. What "fits" means here
@@ -42,8 +42,8 @@ I counted the live list on 2026-12-20 against the [Public Suffix List](https://p
 | Registrable domain, ICANN suffixes only | 11,924 | No | No |
 
 - **The list is already close to one host per site.** Collapsing saves 518 entries, about 4%.
-- **Collapsing widens the block.** 971 registrable domains are on the list only through a subdomain. Collapsing would block the whole of `free.fr` (177 hosts listed), `tripod.com` (33), `forumactif.com` (26), `sourceforge.net` (12), `wordpress.com` (9) and `yahoo.com` (6).
-- **The ICANN-only rule is worse.** It would block all of `blogspot.com` (51 hosts listed), `altervista.org`, `appspot.com` and `github.io`.
+- **Collapsing widens the block.** 971 registrable domains are on the list only through a subdomain. The collapsed list blocks the whole of `free.fr` (177 hosts listed), `tripod.com` (33), `forumactif.com` (26), `sourceforge.net` (12), `wordpress.com` (9) and `yahoo.com` (6).
+- **The ICANN-only rule is worse.** It blocks all of `blogspot.com` (51 hosts listed), `altervista.org`, `appspot.com` and `github.io`.
 - **Growth removes the last margin.** At a few hundred hosts per month, a 10,000 cap falls further behind every month.
 
 **Verdict:** collapsing does not make any capped service fit. Keep the list as shipped.
@@ -111,7 +111,7 @@ Each one filters by DNS, so it covers every app that uses the system resolver. B
 
 #### LuLu
 
-- **List.** "The list can be a local file, or remote url"; "remote files will be (re)loaded once a day" ([Objective-See](https://objective-see.org/products/lulu.html)).
+- **List.** "The list can be a local file, or remote url" and "remote files will be (re)loaded once a day" ([Objective-See](https://objective-see.org/products/lulu.html)).
 - **Exact match only.** The code checks set membership on the URL, the host and the host without `www.`. It has no subdomain or wildcard match ([BlockOrAllowList.m](https://raw.githubusercontent.com/objective-see/LuLu/master/LuLu/Extension/BlockOrAllowList.m)).
 - **Chrome is not covered.** "for browsers (such as Chrome), that do not leverage these frameworks, only ip address based blocking is supported" (product page).
 - **IDs.** Team `VBG97UB4TA`, extension `com.objective-see.lulu.extension` (repo).
@@ -122,7 +122,7 @@ Each one filters by DNS, so it covers every app that uses the system resolver. B
 - **Matching.** It uses the Network Extension hostname, sniffed DNS answers and the TLS Server Name Indication (SNI). With no unique name it "uses the Internet address for rule matching" ([Objective Development](https://help.obdev.at/littlesnitch6/adv-server-names)). Encrypted Client Hello (ECH) hides the SNI **[test]**.
 - **Lock.** Settings unlock with "an administrator password" ([Objective Development](https://help.obdev.at/littlesnitch6/pref-security)). The user is an admin, so this is no lock.
 - **Removal.** Trash the app, or delete the extension in System Settings ([Objective Development](https://help.obdev.at/littlesnitch6/adv-enterprise-deployment)).
-- **IDs.** Team `MLZF7K7B5R`, extension `at.obdev.littlesnitch.networkextension` ([Objective Development](https://obdev.at/support/littlesnitch/x0swo)). A device management service could name these in `NonRemovableSystemExtensions`.
+- **IDs.** Team `MLZF7K7B5R`, extension `at.obdev.littlesnitch.networkextension` ([Objective Development](https://obdev.at/support/littlesnitch/x0swo)). A device management service can name these in `NonRemovableSystemExtensions`.
 
 #### Cold Turkey Blocker
 
@@ -232,7 +232,7 @@ Sources: [Chromium policy definitions](https://github.com/chromium/chromium/tree
 | Filter | List cap | List loading | Lock | Open bypasses | Cost |
 |---|---|---|---|---|---|
 | **Cloudflare Gateway (Free)** through a DoH DNS profile | 100,000 (100 lists × 1,000) | API push by script. No URL subscription | Holder owns the account. Profile with removal password. `ProhibitDisablement` only if enrolled | DNS settings switched off **[test]**, profile store edit **[test]**, VPN app, unmanaged browser | $0 |
-| **Root DNS daemon** (blocky or AdGuard Home; dnscrypt-proxy with a fetch script) | None | URL, on a timer | None. Alert on a stopped daemon | `launchctl bootout`, changed DNS, VPN app, unmanaged browser | $0 |
+| **Root DNS daemon** (blocky or AdGuard Home, or dnscrypt-proxy with a fetch script) | None | URL, on a timer | None. Alert on a stopped daemon | `launchctl bootout`, changed DNS, VPN app, unmanaged browser | $0 |
 | **Little Snitch** with a URL blocklist | None published **[unverified]** | URL, hourly to weekly | Admin password only. `NonRemovableSystemExtensions` only if enrolled | Admin unlock, trash the app, ECH **[test]**, VPN app | Paid, price **[unverified]** |
 | **Cold Turkey Blocker** | None published **[unverified]** | Text file import | Holder password, uninstaller blocked | Root on macOS **[test]**, browsers it does not know | One payment, price **[unverified]** |
 | **`familycontrols.contentfilter`** in a removal-password profile | Not documented **[test]** | Rebuild and reinstall the profile | Removal password | Non-Safari browsers **[test]**, profile store edit **[test]** | $0 |
