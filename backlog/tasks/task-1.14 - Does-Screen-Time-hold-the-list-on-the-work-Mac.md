@@ -1,16 +1,16 @@
 ---
 id: TASK-1.14
 title: Does Screen Time hold the list on the work Mac
-status: In Progress
+status: Done
 assignee:
   - '@Fullchee'
 created_date: '2026-12-29T20:55:17Z'
-updated_date: '2026-12-29T21:00:50Z'
+updated_date: '2026-12-31T03:06:41Z'
 field_updated_at:
-  status: '2026-12-29T20:55:31.050Z'
+  status: '2026-12-31T03:06:41.289Z'
   assignee: '2026-12-29T20:55:31.050Z'
-  content: '2026-12-29T21:00:50.673Z'
   labels: '2026-12-29T21:00:50.673Z'
+  content: '2026-12-31T03:06:41.289Z'
 labels:
   - wayfinder:task
   - enhancement
@@ -26,6 +26,9 @@ workflow_history:
   - at: '2026-12-29T20:55:31Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-31T03:06:41Z'
+    from: In Progress
+    status: Done
 ---
 
 ## Description
@@ -103,4 +106,44 @@ created: 2026-12-29T21:00:50Z
 **Out of scope:** What Kandji reports to the employer. It cannot be read without the Kandji console.
 
 ---
+
+author: @claude
+created: 2026-12-31T03:06:41Z
+
+---
+
+## Resolution
+
+Screen Time does not hold the list on the work Mac, because Chrome ignores it. It is a Safari layer at most. An agent ran part of the checklist with computer use on macOS 27.3.1, on 2026-12-30.
+
+Control sites: `example.com`, `example.org` and `neverssl.com`. They load with no block.
+
+| Browser | Normal window | Private window |
+| --- | --- | --- |
+| Safari | `example.com` and `neverssl.com` blocked | `example.com` and `neverssl.com` blocked |
+| Chrome | `example.com` loads, also with an uncached URL | `example.org` loads, in a headless incognito window with a new profile |
+| Firefox | Not tested | Not tested |
+
+- **Firefox**: it is not installed, and two cached Playwright builds did not start.
+- **Setting**: the Blocked list works in Safari with "Limit Adult Websites" on or with "Full Web Access". With "Full Web Access", only the private window was tested.
+- **Stored format**: the system profile holds the sites in `filterBlacklist` as `https://` URLs. The entry `https://neverssl.com` also blocks the `http://` address.
+- **curl**: it loads all three sites while Safari blocks them.
+
+## Not tested
+
+- **List size**: the largest list tried is three sites. The cap and a bulk fill are unknown.
+- **Lock**: no passcode was set, so removal with no passcode, as an admin and with `sudo` is unknown. These steps were skipped because a perfect lock still leaves Chrome open.
+- **Employer reporting**: it cannot be read without the management console.
+
+## State left on the Mac
+
+No passcode is set and web filtering is at "Full Web Access". The three control sites were in the Blocked list before this test and are still there.
+
+---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Screen Time blocks listed sites in Safari only. Chrome loads them, so it is a Safari layer at most. The lock, the list size and Firefox were not tested.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -4,9 +4,9 @@ title: 'Map: manga blocker'
 status: To Do
 assignee: []
 created_date: '2026-12-29T20:55:10Z'
-updated_date: '2026-12-29T20:55:33Z'
+updated_date: '2026-12-31T03:06:41Z'
 field_updated_at:
-  content: '2026-12-29T20:55:33.630Z'
+  content: '2026-12-31T03:06:41.567Z'
 labels:
   - wayfinder:map
 dependencies: []
@@ -66,4 +66,6 @@ One line for each closed ticket, in the implementation notes of this task.
 - Does Cold Turkey Blocker survive sudo and hold the list (TASK-1.13): no. The vendor publishes its own removal commands, it alerts nobody, and it covers browsers only. At most it is a second lock in browsers with a holder password (CAD 49 once). The full list and macOS 27 are untested.
 - Who owns the enrollment already on this Mac (TASK-1.11): the employer, Citylitics, through Kandji. It stays. The blocker runs on a work Mac (browser and account blocks only, best effort plus alert, built first) and a personal Mac (full route).
 - Which browser and account blocks reach the work Mac with nothing installed (TASK-1.15): only Chrome takes policy from the holder's account (Cloud Identity Free, USD 0 plus a domain), and it locks extensions in one profile, not secure DNS or new profiles. A force-installed extension holds the full list and alerts by heartbeat, a DNS canary and an uninstall ping. The employer pushes no browser policy today.
+
+- Does Screen Time hold the list on the work Mac (TASK-1.14): no. Its Blocked list works in Safari, private windows included, but Chrome loads the same sites. At most it is a Safari layer. The passcode lock, the list size and Firefox were not tested.
 <!-- SECTION:NOTES:END -->
